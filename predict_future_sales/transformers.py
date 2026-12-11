@@ -9,7 +9,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 
 
 class Mapper(BaseEstimator, TransformerMixin):
-    """Reemplaza los valores de las variables indicadas usando un diccionario."""
+    """Reemplaza los valores de las variables indicadas con un diccionario."""
 
     def __init__(self, variables, mappings):
         if not isinstance(variables, list):
@@ -28,10 +28,11 @@ class Mapper(BaseEstimator, TransformerMixin):
 
 
 class DowncastFloat32(BaseEstimator, TransformerMixin):
-    """Convierte todas las columnas numéricas a float32 para reducir el uso de memoria.
+    """Convierte las columnas numéricas a float32 para reducir memoria.
 
-    Se usa como último paso del preprocesamiento: StandardScaler devuelve float64,
-    lo que duplica el tamaño de la matriz de entrenamiento sin aportar precisión útil.
+    Se usa como último paso del preprocesamiento: StandardScaler devuelve
+    float64, lo que duplica el tamaño de la matriz de entrenamiento sin
+    aportar precisión útil.
     """
 
     def fit(self, X, y=None):
@@ -41,6 +42,6 @@ class DowncastFloat32(BaseEstimator, TransformerMixin):
         return X.astype(np.float32)
 
     def __sklearn_is_fitted__(self):
-        # No aprende nada en fit; sin esto, sklearn consideraría "no ajustado" un pipeline
-        # que termina en este paso.
+        # No aprende nada en fit; sin esto, sklearn consideraría "no
+        # ajustado" un pipeline que termina en este paso.
         return True
